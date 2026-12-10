@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict
 
 from src.core.pipeline import BasicPipeline
 from src.core.provider import LLMProvider
+from src.pipelines.generation.utils.schema import add_additional_properties_false
 from src.web.v1.services import Configuration
 
 logger = logging.getLogger("wren-ai-service")
@@ -92,7 +93,7 @@ SQL_QUESTION_MODEL_KWARGS = {
         "type": "json_schema",
         "json_schema": {
             "name": "sql_question_result",
-            "schema": SQLQuestionResult.model_json_schema(),
+            "schema": add_additional_properties_false(SQLQuestionResult.model_json_schema()),
         },
     }
 }

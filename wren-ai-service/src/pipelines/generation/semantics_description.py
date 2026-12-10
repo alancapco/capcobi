@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict
 
 from src.core.pipeline import BasicPipeline
 from src.core.provider import LLMProvider
+from src.pipelines.generation.utils.schema import add_additional_properties_false
 
 logger = logging.getLogger("wren-ai-service")
 
@@ -137,7 +138,7 @@ SEMANTICS_DESCRIPTION_MODEL_KWARGS = {
         "type": "json_schema",
         "json_schema": {
             "name": "semantic_description",
-            "schema": SemanticResult.model_json_schema(),
+            "schema": add_additional_properties_false(SemanticResult.model_json_schema()),
         },
     }
 }

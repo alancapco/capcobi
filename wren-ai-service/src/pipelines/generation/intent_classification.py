@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict
 
 from src.core.pipeline import BasicPipeline
 from src.core.provider import DocumentStoreProvider, EmbedderProvider, LLMProvider
+from src.pipelines.generation.utils.schema import add_additional_properties_false
 from src.pipelines.common import build_table_ddl
 from src.web.v1.services import Configuration
 from src.web.v1.services.ask import AskHistory
@@ -270,7 +271,7 @@ INTENT_CLASSIFICAION_MODEL_KWARGS = {
         "type": "json_schema",
         "json_schema": {
             "name": "intent_classification",
-            "schema": IntentClassificationResult.model_json_schema(),
+            "schema": add_additional_properties_false(IntentClassificationResult.model_json_schema()),
         },
     }
 }

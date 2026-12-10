@@ -127,12 +127,35 @@ def post_process(
 
 
 ## End of Pipeline
+
+def add_additional_properties_false(schema: dict) -> dict:
+    """Recursively add 'additionalProperties': false and ensure all properties are required."""
+    if isinstance(schema, dict):
+        # If this is an object type, ensure additionalProperties is false
+        if schema.get("type") == "object":
+            schema["additionalProperties"] = False
+            # Ensure all properties are in the required array
+            if "properties" in schema:
+                all_keys = list(schema["properties"].keys())
+                schema["required"] = all_keys
+
+        # Recursively process all nested schemas
+        for key, value in schema.items():
+            if isinstance(value, dict):
+                add_additional_properties_false(value)
+            elif isinstance(value, list):
+                for item in value:
+                    if isinstance(item, dict):
+                        add_additional_properties_false(item)
+
+    return schema
+
 CHART_ADJUSTMENT_MODEL_KWARGS = {
     "response_format": {
         "type": "json_schema",
         "json_schema": {
             "name": "chart_adjustment_results",
-            "schema": ChartGenerationResults.model_json_schema(),
+            "schema": add_additional_properties_false(ChartGenerationResults.model_json_schema()),
         },
     }
 }

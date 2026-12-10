@@ -96,3 +96,5 @@ wren-launcher/main
 
 ## temporary files
 .tmp
+*.bak
+*.bak2

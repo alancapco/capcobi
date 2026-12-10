@@ -32,7 +32,16 @@ export default class AppDocument extends Document {
   render() {
     return (
       <Html>
-        <Head>{this.props.styles}</Head>
+        <Head>
+          <meta
+            name="description"
+            content="Capco Business Intelligence - AI-powered data analysis and insights platform"
+          />
+          <link rel="icon" href="/capco-icon.png" />
+          <link rel="apple-touch-icon" href="/capco-icon.png" />
+          <meta name="theme-color" content="#000000" />
+          {this.props.styles}
+        </Head>
         <body>
           <Main />
           <NextScript />

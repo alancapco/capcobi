@@ -2,11 +2,24 @@ import Image from 'next/image';
 
 export default function LogoBar() {
   return (
-    <Image
-      src="/images/logo-white-with-text.svg"
-      alt="Wren AI"
-      width={125}
-      height={30}
-    />
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <Image
+        src="/capco-logo-white.png"
+        alt="Capco BI"
+        width={120}
+        height={30}
+        style={{ objectFit: 'contain' }}
+      />
+      <span
+        style={{
+          fontSize: '16px',
+          fontWeight: 600,
+          letterSpacing: '0.5px',
+          color: 'var(--gray-9, #fff)',
+        }}
+      >
+        BUSINESS INTELLIGENCE
+      </span>
+    </div>
   );
 }
