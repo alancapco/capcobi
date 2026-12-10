@@ -8,7 +8,7 @@ from hamilton import base
 from hamilton.async_driver import AsyncDriver
 from haystack.components.builders.prompt_builder import PromptBuilder
 from langfuse.decorators import observe
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from src.core.pipeline import BasicPipeline
 from src.core.provider import LLMProvider
@@ -68,11 +68,15 @@ def normalized(generate: dict) -> dict:
 
 ## End of Pipeline
 class Question(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     question: str
     category: str
 
 
 class QuestionResult(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     questions: list[Question]
 
 

@@ -8,7 +8,7 @@ from hamilton import base
 from hamilton.async_driver import AsyncDriver
 from haystack.components.builders.prompt_builder import PromptBuilder
 from langfuse.decorators import observe
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from src.core.engine import Engine
 from src.core.pipeline import BasicPipeline
@@ -90,6 +90,8 @@ class RelationType(Enum):
 
 
 class ModelRelationship(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     name: str
     fromModel: str
     fromColumn: str
@@ -100,6 +102,8 @@ class ModelRelationship(BaseModel):
 
 
 class RelationshipResult(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     relationships: list[ModelRelationship]
 
 

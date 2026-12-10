@@ -10,7 +10,7 @@ from hamilton.async_driver import AsyncDriver
 from haystack import Document
 from haystack.components.builders.prompt_builder import PromptBuilder
 from langfuse.decorators import observe
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from src.core.pipeline import BasicPipeline
 from src.core.provider import DocumentStoreProvider, EmbedderProvider, LLMProvider
@@ -392,17 +392,23 @@ def construct_retrieval_results(
 
 ## End of Pipeline
 class MatchingTableContents(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     chain_of_thought_reasoning: list[str]
     columns: list[str]
 
 
 class MatchingTable(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     table_name: str
     table_contents: MatchingTableContents
     table_selection_reason: str
 
 
 class RetrievalResults(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     results: list[MatchingTable]
 
 

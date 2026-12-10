@@ -9,7 +9,7 @@ from hamilton.async_driver import AsyncDriver
 from haystack import Document
 from haystack.components.builders.prompt_builder import PromptBuilder
 from langfuse.decorators import observe
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from src.core.pipeline import BasicPipeline
 from src.core.provider import DocumentStoreProvider, EmbedderProvider, LLMProvider
@@ -258,6 +258,8 @@ def post_process(classify_intent: dict, construct_db_schemas: list[str]) -> dict
 
 
 class IntentClassificationResult(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     results: Literal["MISLEADING_QUERY", "TEXT_TO_SQL", "GENERAL"]
     rephrased_question: str
     reasoning: str

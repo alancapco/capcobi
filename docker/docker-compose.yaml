@@ -61,6 +61,7 @@ services:
       - ${PROJECT_DIR}/.env
     volumes:
       - ${PROJECT_DIR}/config.yaml:/app/data/config.yaml
+      - ../wren-ai-service/src:/src
     networks:
       - wren
     depends_on:

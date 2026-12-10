@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 import aiohttp
 import orjson
 from haystack import component
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from src.core.engine import (
     Engine,
@@ -553,6 +553,8 @@ def construct_instructions(
 
 
 class SqlGenerationResult(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     sql: str
 
 

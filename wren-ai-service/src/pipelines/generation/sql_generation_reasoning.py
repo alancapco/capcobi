@@ -86,7 +86,12 @@ async def generate_sql_reasoning(prompt: dict, generator: Any, query_id: str) ->
 def post_process(
     generate_sql_reasoning: dict,
 ) -> dict:
-    return generate_sql_reasoning.get("replies")[0]
+    replies = generate_sql_reasoning.get("replies", [])
+    if not replies:
+        raise ValueError(
+            f"LLM returned empty response. Full response: {generate_sql_reasoning}"
+        )
+    return replies[0]
 
 
 ## End of Pipeline

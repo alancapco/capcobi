@@ -8,7 +8,7 @@ from hamilton.async_driver import AsyncDriver
 from haystack import component
 from haystack.components.builders.prompt_builder import PromptBuilder
 from langfuse.decorators import observe
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from src.core.pipeline import BasicPipeline
 from src.core.provider import LLMProvider
@@ -101,10 +101,14 @@ def post_process(
 
 ## End of Pipeline
 class SummaryResult(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     summary: str
 
 
 class SummaryResults(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     sql_summary_results: list[SummaryResult]
 
 

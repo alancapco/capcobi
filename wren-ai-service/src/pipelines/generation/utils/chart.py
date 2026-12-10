@@ -6,7 +6,7 @@ import pandas as pd
 from haystack import component
 from jsonschema import validate
 from jsonschema.exceptions import ValidationError
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 logger = logging.getLogger("wren-ai-service")
 
@@ -347,10 +347,16 @@ class ChartGenerationPostProcessor:
 
 
 class ChartSchema(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     class ChartType(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
         type: Literal["bar", "line", "area", "arc"]
 
     class ChartEncoding(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
         field: str
         type: Literal["ordinal", "quantitative", "nominal"]
         title: str
@@ -361,6 +367,8 @@ class ChartSchema(BaseModel):
 
 
 class TemporalChartEncoding(ChartSchema.ChartEncoding):
+    model_config = ConfigDict(extra='forbid')
+
     type: Literal["temporal"] = Field(default="temporal")
     timeUnit: str = Field(default="yearmonth")
 
@@ -465,6 +473,8 @@ class AreaChartSchema(ChartSchema):
 
 
 class ChartGenerationResults(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     reasoning: str
     chart_type: Literal[
         "line", "multi_line", "bar", "pie", "grouped_bar", "stacked_bar", "area", ""
