@@ -15,7 +15,7 @@ export default function LogoBar() {
           fontSize: '16px',
           fontWeight: 600,
           letterSpacing: '0.5px',
-          color: 'var(--gray-9, #fff)',
+          color: '#ffffff',
         }}
       >
         BUSINESS INTELLIGENCE
